@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KA1 Mobiliteitsvoorbereider</title>
+    <style>
+:root {
+  --ink: #2b2430;
+  --muted: #6f6470;
+  --line: #ded6df;
+  --paper: #faf8f4;
+  --white: #ffffff;
+  --teal: #53bfca;
+  --teal-dark: #188391;
+  --purple: #8e3c97;
+  --purple-dark: #6e2d79;
+  --orange: #ef6a3d;
+  --olive: #9a982e;
+  --shadow: 0 18px 45px rgba(73, 43, 83, 0.13);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+button,
+select,
+input,
+textarea {
+  font: inherit;
+}
+
+.topbar {
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 28px;
+  background: linear-gradient(90deg, #ffffff 0%, #fff8f2 56%, #f2ebf5 100%);
+  border-bottom: 4px solid var(--orange);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+}
+
+.brand-lockup img {
+  display: block;
+  width: min(252px, 36vw);
+  height: auto;
+}
+
+.eyebrow {
+  color: var(--olive);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin: 0 0 4px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  margin-bottom: 0;
+}
+
+.top-actions,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  min-height: 40px;
+  padding: 0 14px;
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--teal);
+}
+
+.primary {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+  font-weight: 700;
+}
+
+.secondary {
+  color: var(--purple-dark);
+  font-weight: 700;
+}
+
+.icon-btn {
+  width: 42px;
+  padding: 0;
+  font-size: 1.25rem;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  min-height: calc(100vh - 84px);
+}
+
+.app-shell.hidden,
+.domain-start.hidden {
+  display: none;
+}
+
+.domain-start {
+  min-height: calc(100vh - 96px);
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+.domain-card {
+  width: min(980px, 100%);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(83, 191, 202, 0.24), transparent 23%),
+    linear-gradient(135deg, #ffffff, #fbefe8 52%, #efe2f1);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 34px;
+}
+
+.domain-card h2 {
+  font-size: clamp(1.7rem, 3vw, 2.6rem);
+  margin-bottom: 24px;
+}
+
+.domain-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.domain-grid button {
+  min-height: 134px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 5px;
+  border-color: rgba(142, 60, 151, 0.24);
+  background: rgba(255, 255, 255, 0.82);
+  text-align: left;
+  padding: 18px;
+}
+
+.domain-grid button:hover,
+.domain-grid button:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgba(142, 60, 151, 0.13);
+}
+
+.domain-grid strong {
+  color: var(--purple-dark);
+  font-size: 2rem;
+}
+
+.domain-grid span {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.domain-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  padding: 10px;
+}
+
+.domain-summary strong {
+  color: var(--purple-dark);
+  font-size: 1.15rem;
+}
+
+.domain-summary button {
+  min-height: 34px;
+  color: var(--purple-dark);
+  font-weight: 700;
+  padding: 0 10px;
+}
+
+.side-panel {
+  background: linear-gradient(180deg, #f7f0f8, #f8f5ed);
+  border-right: 1px solid var(--line);
+  padding: 22px;
+}
+
+.panel-block,
+.progress-panel {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin-bottom: 7px;
+  color: #34434b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  border: 1px solid #cdd7da;
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--ink);
+  padding: 10px 11px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  color: #34434b;
+  font-weight: 700;
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #d7dedb;
+  overflow: hidden;
+}
+
+#progressBar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--purple), var(--orange), var(--olive));
+  transition: width 0.2s ease;
+}
+
+.phase-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.phase-nav button {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  background: transparent;
+  border-color: transparent;
+  padding: 9px 10px;
+}
+
+.phase-nav button.active {
+  background: var(--white);
+  border-color: rgba(142, 60, 151, 0.28);
+  box-shadow: 0 8px 22px rgba(110, 45, 121, 0.11);
+}
+
+.phase-nav strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.phase-nav span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.workspace {
+  min-width: 0;
+  padding: 26px;
+}
+
+.hero-band {
+  min-height: 172px;
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  align-items: center;
+  padding: 28px;
+  background:
+    radial-gradient(circle at 89% 12%, rgba(83, 191, 202, 0.23), transparent 24%),
+    linear-gradient(135deg, #ffffff, #fbefe8 50%, #efe2f1);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.overview-panel {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.overview-panel > div {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.metric {
+  display: block;
+  color: var(--purple-dark);
+  font-size: 1.45rem;
+  font-weight: 800;
+}
+
+.overview-panel p {
+  color: var(--muted);
+  line-height: 1.25;
+  margin: 4px 0 0;
+}
+
+.hero-band h2 {
+  font-size: clamp(1.5rem, 3vw, 2.35rem);
+  margin-bottom: 10px;
+}
+
+.hero-band p:last-child {
+  color: #3f4f57;
+  max-width: 720px;
+  margin-bottom: 0;
+}
+
+.stamp {
+  flex: 0 0 112px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(142, 60, 151, 0.36);
+  border-radius: 50%;
+  color: var(--purple-dark);
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 22px;
+}
+
+.section-main,
+.notes-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.notes-panel {
+  align-self: start;
+}
+
+.notes-panel h3 {
+  margin-bottom: 18px;
+}
+
+.notes-panel input,
+.notes-panel textarea {
+  margin-bottom: 15px;
+}
+
+.date-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.date-row span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.date-row input {
+  margin-bottom: 0;
+}
+
+.segmented {
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  border: 0;
+  border-radius: 0;
+  min-height: 38px;
+}
+
+.segmented button.active {
+  background: var(--purple);
+  color: var(--white);
+}
+
+.view {
+  display: none;
+  margin-top: 18px;
+}
+
+.view.active {
+  display: block;
+}
+
+.task-list,
+.doc-list,
+.choice-list {
+  display: grid;
+  gap: 11px;
+}
+
+.task-item,
+.doc-item,
+.choice-item {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px;
+  background: #fbfcfb;
+}
+
+.task-item input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.choice-block {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+}
+
+.compact-choice {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.compact-choice summary {
+  cursor: pointer;
+  color: var(--purple-dark);
+  font-weight: 800;
+  list-style-position: inside;
+  padding: 12px;
+}
+
+.compact-choice[open] summary {
+  border-bottom: 1px solid var(--line);
+  background: #fbf7fc;
+}
+
+.compact-choice .choice-list {
+  padding: 12px;
+}
+
+.host-block {
+  border-bottom: 0;
+  margin-top: 4px;
+  padding-bottom: 0;
+}
+
+.choice-block h4 {
+  margin: 0 0 11px;
+  font-size: 0.95rem;
+}
+
+.choice-item {
+  padding: 11px;
+}
+
+.choice-item input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.choice-item strong {
+  display: block;
+  line-height: 1.25;
+}
+
+.choice-item small {
+  display: block;
+  color: var(--muted);
+  line-height: 1.35;
+  margin-top: 4px;
+}
+
+.task-item:focus-within,
+.choice-item:focus-within {
+  border-color: rgba(239, 106, 61, 0.65);
+  box-shadow: 0 0 0 3px rgba(239, 106, 61, 0.13);
+}
+
+.expert-fields {
+  display: none;
+}
+
+.expert-fields.active {
+  display: block;
+}
+
+.task-item p,
+.doc-item p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.draft-box {
+  min-height: 360px;
+  white-space: pre-wrap;
+  line-height: 1.55;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  background: #fbfcfb;
+}
+
+.phase-extra {
+  display: none;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.phase-extra.active {
+  display: block;
+}
+
+.phase-extra h3 {
+  margin-bottom: 16px;
+}
+
+.phase-extra input,
+.phase-extra textarea {
+  margin-bottom: 15px;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.tag {
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: #f1e5f3;
+  color: var(--purple-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+@media (max-width: 960px) {
+  .app-shell,
+  .content-grid,
+  .overview-panel,
+  .domain-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .phase-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar,
+  .hero-band,
+  .brand-lockup {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .brand-lockup img {
+    width: min(260px, 88vw);
+  }
+
+  .workspace,
+  .side-panel {
+    padding: 16px;
+  }
+
+  .phase-nav {
+    grid-template-columns: 1fr;
+  }
+
+  .date-row {
+    grid-template-columns: 1fr;
+  }
+
+  .stamp {
+    display: none;
+  }
+}
+
+@media print {
+  .side-panel,
+  .top-actions,
+  .toolbar,
+  .notes-panel {
+    display: none;
+  }
+
+  .app-shell,
+  .content-grid {
+    display: block;
+  }
+
+  .workspace {
+    padding: 0;
+  }
+
+  .hero-band,
+  .section-main {
+    box-shadow: none;
+    border: 0;
+  }
+
+  .view {
+    display: block;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img src="data:image/png;base64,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" alt="Katholiek Onderwijs Vlaanderen" />
+        <div>
+          <p class="eyebrow">Erasmus+ KA1</p>
+          <h1>Mobiliteitsvoorbereider</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="resetBtn" class="icon-btn" title="Wis lokale gegevens" aria-label="Wis lokale gegevens">
+          <span aria-hidden="true">↺</span>
+        </button>
+        <button id="excelBtn" class="secondary">Excel export</button>
+        <button id="printBtn" class="primary">Print / PDF</button>
+      </div>
+    </header>
+
+    <section id="domainStart" class="domain-start">
+      <div class="domain-card">
+        <p class="eyebrow">Kies een domein</p>
+        <h2>Voor welke KA1-context bereid je mobiliteiten voor?</h2>
+        <div class="domain-grid" aria-label="Projectdomeinen">
+          <button data-domain="ADU">
+            <strong>ADU</strong>
+            <span>Adult Education</span>
+          </button>
+          <button data-domain="SCH">
+            <strong>SCH</strong>
+            <span>School Education</span>
+          </button>
+          <button data-domain="iVET">
+            <strong>iVET</strong>
+            <span>Initial VET</span>
+          </button>
+          <button data-domain="cVET">
+            <strong>cVET</strong>
+            <span>Continuing VET</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <main id="appShell" class="app-shell">
+      <aside class="side-panel">
+        <section class="panel-block">
+          <label>Projectdomein</label>
+          <input id="projectType" type="hidden" value="ADU" />
+          <div class="domain-summary">
+            <strong id="currentDomainLabel">ADU</strong>
+            <button id="changeDomainBtn" type="button">Wijzig</button>
+          </div>
+        </section>
+
+        <section class="panel-block">
+          <label for="mobilityType">Mobiliteitstype</label>
+          <select id="mobilityType">
+            <option value="jobshadowing">Jobshadowing</option>
+            <option value="course">Cursus</option>
+            <option value="teaching">Teaching assignment</option>
+            <option value="expert">Invited expert</option>
+          </select>
+        </section>
+
+        <section class="progress-panel">
+          <div class="progress-head">
+            <span>Voorbereiding</span>
+            <strong id="progressLabel">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progressBar"></div>
+          </div>
+        </section>
+
+        <nav id="phaseNav" class="phase-nav" aria-label="Fasen"></nav>
+      </aside>
+
+      <section class="workspace">
+        <div class="hero-band">
+          <div>
+            <p id="contextLabel" class="eyebrow">ADU · Jobshadowing</p>
+            <h2 id="phaseTitle">Fase 1 - Voorbereiding en partnerzoeking</h2>
+            <p id="phaseIntro">Concretiseer de mobiliteit voordat je partners benadert.</p>
+          </div>
+          <div class="stamp" aria-hidden="true">
+            <span id="stampType">KA1</span>
+          </div>
+        </div>
+
+        <section class="overview-panel">
+          <div>
+            <span class="metric" id="metricTasks">0%</span>
+            <p>Taken afgerond</p>
+          </div>
+          <div>
+            <span class="metric" id="metricGoals">0/3</span>
+            <p>Doelstellingen aangeduid</p>
+          </div>
+          <div>
+            <span class="metric" id="metricClusters">0/6</span>
+            <p>Clusters gekozen</p>
+          </div>
+          <div>
+            <span class="metric" id="metricHost">0%</span>
+            <p>Hostgegevens ingevuld</p>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="section-main">
+            <div class="toolbar">
+              <div class="segmented" role="tablist" aria-label="Weergave">
+                <button class="active" data-view="tasks" role="tab">Taken</button>
+                <button data-view="documents" role="tab">Documenten</button>
+                <button data-view="draft" role="tab">Werktekst</button>
+              </div>
+              <button id="copyBtn" class="secondary">Kopieer werktekst</button>
+            </div>
+
+            <div id="tasksView" class="view active"></div>
+            <div id="documentsView" class="view"></div>
+            <div id="draftView" class="view"></div>
+
+            <section id="phase2MeetingPanel" class="phase-extra">
+              <h3>Eerste online ontmoeting</h3>
+              <label for="onlineMeetingDate">Datum online meeting</label>
+              <input id="onlineMeetingDate" type="date" />
+              <label for="onlineMeetingAgreements">Gemaakte afspraken</label>
+              <textarea id="onlineMeetingAgreements" rows="5" placeholder="Noteer hier wat werd afgesproken: contactpersonen, periode, thema's, volgende stap..."></textarea>
+            </section>
+          </section>
+
+          <aside class="notes-panel">
+            <h3>Projectnotities</h3>
+            <label for="coordinator">Erasmus-coordinator</label>
+            <input id="coordinator" placeholder="Naam van de persoon die dit invult" />
+
+            <label for="participant">Deelnemer / profiel</label>
+            <input id="participant" placeholder="Naam, functie, vakgebied..." />
+
+            <label for="partner">Ontvangende partner</label>
+            <input id="partner" placeholder="Organisatie, land, contactpersoon..." />
+
+            <label>Gewenste periode</label>
+            <div class="date-row">
+              <div>
+                <span>Startdatum</span>
+                <input id="periodStart" type="date" />
+              </div>
+              <div>
+                <span>Einddatum</span>
+                <input id="periodEnd" type="date" />
+              </div>
+            </div>
+
+            <label for="focus">Focuspunten</label>
+            <textarea id="focus" rows="6" placeholder="Wat moet de deelnemer observeren, oefenen, bevragen of meenemen?"></textarea>
+
+            <details class="choice-block compact-choice">
+              <summary>Erasmusplandoelstellingen</summary>
+              <div id="goalsList" class="choice-list"></div>
+            </details>
+
+            <details class="choice-block compact-choice">
+              <summary>Clusters en centrale leervragen</summary>
+              <div id="clustersList" class="choice-list"></div>
+            </details>
+
+            <section class="choice-block host-block">
+              <h4>Gegevens hosting organisatie</h4>
+              <label for="hostOrgName">Officiele organisatienaam</label>
+              <input id="hostOrgName" placeholder="Full legal name" />
+              <label for="hostOid">OID-nummer</label>
+              <input id="hostOid" placeholder="E10..." />
+              <label for="hostAddress">Adres</label>
+              <textarea id="hostAddress" rows="3" placeholder="Straat, postcode, stad, land"></textarea>
+              <label for="hostContactName">Contactpersoon / mentor</label>
+              <input id="hostContactName" placeholder="Volledige naam" />
+              <label for="hostContactRole">Functie</label>
+              <input id="hostContactRole" placeholder="Job title / role" />
+              <label for="hostEmail">E-mail</label>
+              <input id="hostEmail" placeholder="name@example.org" />
+              <label for="hostPhone">Telefoon</label>
+              <input id="hostPhone" placeholder="+..." />
+              <label for="hostResponsibilities">Verantwoordelijkheden</label>
+              <textarea id="hostResponsibilities" rows="3" placeholder="Mentor, administratief contact, noodcontact..."></textarea>
+              <label for="activityMode">Mode</label>
+              <select id="activityMode">
+                <option value="">Nog te bepalen</option>
+                <option value="Physical">Physical</option>
+                <option value="Blended">Blended</option>
+                <option value="Virtual">Virtual</option>
+              </select>
+              <label for="activityDates">Start- en einddatum</label>
+              <input id="activityDates" placeholder="DD/MM/YYYY - DD/MM/YYYY" />
+              <label for="learningOutcomes">Learning outcomes</label>
+              <textarea id="learningOutcomes" rows="5" placeholder="3 tot 5 concrete leeruitkomsten"></textarea>
+              <label for="learningProgramme">Learning programme / taken</label>
+              <textarea id="learningProgramme" rows="5" placeholder="Dagindeling, activiteiten, taken of sessies"></textarea>
+              <label for="monitoring">Monitoring en ondersteuning</label>
+              <textarea id="monitoring" rows="4" placeholder="Mentoring, opvolgmomenten, praktische ondersteuning"></textarea>
+              <label for="evaluation">Evaluatie en erkenning</label>
+              <textarea id="evaluation" rows="4" placeholder="Evaluatievorm, criteria, erkenning, documenten"></textarea>
+              <div id="expertFields" class="expert-fields">
+                <label for="expertQualifications">Kwalificaties invited expert</label>
+                <textarea id="expertQualifications" rows="3" placeholder="Expertise, ervaring, kwalificaties"></textarea>
+                <label for="expertMethodology">Methodologie en doelstellingen</label>
+                <textarea id="expertMethodology" rows="4" placeholder="Hoe wordt de vorming georganiseerd en wat moet ze opleveren?"></textarea>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script>
+const mobilityTemplates = {
+  jobshadowing: {
+    label: "Jobshadowing",
+    intro: "Bereid een observatiemobiliteit voor met duidelijke focuspunten, partnerafspraken en transfer naar de eigen praktijk.",
+    phases: [
+      {
+        title: "Fase 1 - Voorbereiding en partnerzoeking",
+        intro: "Concretiseer intern het doel voordat je partners benadert.",
+        tasks: [
+          ["Bepaal de professionele ontwikkelnood", "Welke nood ligt aan de basis van deze mobiliteit?"],
+          ["Omschrijf het deelnemersprofiel", "Leg functie, vakgebied, ervaring en transferpotentieel vast."],
+          ["Koppel aan het Erasmusplan", "Noteer welke doelstelling uit het Erasmusplan centraal staat."],
+          ["Kies inhoudelijk relevante landen of contexten", "Maak de partnerzoeking gericht en verdedigbaar."],
+          ["Formuleer een korte partnerzoekvraag", "Benoem wat je wil observeren, waar, wanneer en waarom."]
+        ],
+        docs: ["Interne behoefteanalyse", "Partnerzoektekst", "Conceptmail eerste contact"]
+      },
+      {
+        title: "Fase 2 - Eerste online ontmoeting",
+        intro: "Toets de match en maak de samenwerking concreet genoeg om verder te gaan.",
+        tasks: [
+          ["Bereid een korte voorstelling van de organisatie voor", "Neem consortium, doelgroep en relevante praktijk mee."],
+          ["Bespreek bereidheid en mogelijkheden van de partner", "Welke praktijken, thema's en personen kunnen ze tonen?"],
+          ["Leg periode, duur en contactpersonen vast", "Zorg dat er een praktische begeleider ter plaatse is."],
+          ["Stuur een samenvattende opvolgmail", "Bevestig afspraken, open vragen en volgende stap schriftelijk."]
+        ],
+        docs: ["Meetingagenda", "Beslisnota match", "Opvolgmail"]
+      },
+      {
+        title: "Fase 3 - Preparatory visit",
+        intro: "Gebruik een voorbereidend bezoek wanneer de opzet nieuw, complex of strategisch belangrijk is.",
+        tasks: [
+          ["Beslis of een preparatory visit nodig is", "Motivering: nieuwe partner, meerdere deelnemers of complexe context."],
+          ["Plan bezoeken aan relevante werkplekken", "Verken lessen, teams, voorzieningen of begeleidingsvormen."],
+          ["Werk het programma van de jobshadowing uit", "Maak een realistische dagindeling met ruimte voor reflectie."],
+          ["Leg logistieke en toekomstige samenwerkingskansen vast", "Denk ook aan eventuele KA2-ontwikkeling."]
+        ],
+        docs: ["Agenda preparatory visit", "Verslag voorbereidend bezoek", "Concept werkprogramma"]
+      },
+      {
+        title: "Fase 4 - Selectie van de deelnemer",
+        intro: "Documenteer de selectie transparant, zeker wanneer er meerdere kandidaten zijn.",
+        tasks: [
+          ["Publiceer een interne oproep", "Vermeld doel, periode, verwachtingen en selectiecriteria."],
+          ["Laat kandidaten een deelnemersfiche invullen", "Vraag motivatie, ontwikkelnood, taalkennis en beschikbaarheid."],
+          ["Beoordeel op vaste criteria", "Gebruik link met Erasmusplan, professionele relevantie en transferpotentieel."],
+          ["Communiceer de beslissing", "Bewaar de onderbouwing voor eventuele auditvragen."]
+        ],
+        docs: ["Interne oproep", "Deelnemersfiche", "Selectieverslag"]
+      },
+      {
+        title: "Fase 5 - Voorbereiding deelnemer",
+        intro: "Maak de deelnemer inhoudelijk, taalkundig en praktisch klaar.",
+        tasks: [
+          ["Oriënteer op de ontvangende context", "Land, onderwijssysteem, doelgroep en aanpak."],
+          ["Formuleer observatievragen", "Zet brede interesse om in scherpe focuspunten."],
+          ["Bereid 3 tot 5 learning outcomes voor", "Maak ze concreet, observeerbaar en bruikbaar na terugkeer."],
+          ["Regel taal- en logistieke voorbereiding", "Denk aan OLS, vakwoordenschat, transport, verblijf en verzekering."],
+          ["Organiseer een voorbereidende online sessie", "Doorloop doelen, observatieformulier en verwachtingen."]
+        ],
+        docs: ["Observatieformulier", "Learning outcomes", "Logistieke checklist"]
+      },
+      {
+        title: "Fase 6 - Documenten opmaken",
+        intro: "Maak de formele projectdocumenten volledig vóór vertrek.",
+        tasks: [
+          ["Maak het Learning Agreement op", "Laat deelnemer, verzendende organisatie en ontvangende partner ondertekenen."],
+          ["Voeg werkprogramma en dagindeling toe", "Concreet genoeg voor kwaliteit, realistisch genoeg voor uitvoering."],
+          ["Leg erkenning van de mobiliteit vast", "Beschrijf hoe de organisatie de leerervaring erkent."],
+          ["Voorzie mobiliteitsbevestiging", "Spreek af hoe de partner aanwezigheid en duur bevestigt."]
+        ],
+        docs: ["Learning Agreement", "Ondertekende deelnemersfiche", "Mobiliteitsbevestiging"]
+      },
+      {
+        title: "Fase 7 - Uitvoering",
+        intro: "Volg het programma, bewaak reflectie en verzamel bewijsstukken.",
+        tasks: [
+          ["Volg het afgesproken werkprogramma", "Houd contact met de begeleider ter plaatse."],
+          ["Laat dagelijks reflecteren", "Gebruik het observatieformulier consequent."],
+          ["Blijf bereikbaar voor praktische problemen", "Voorzie een duidelijke contactlijn met de thuisorganisatie."],
+          ["Bewaar bewijsstukken", "Vervoer, verblijf, foto's en relevante materialen."]
+        ],
+        docs: ["Dagelijkse observatienotities", "Bewijsstukken", "Contactlog"]
+      },
+      {
+        title: "Fase 8 - Nazorg en rapportage",
+        intro: "Zet de ervaring om in verslaggeving, transfer en disseminatie.",
+        tasks: [
+          ["Organiseer een debrief", "Bespreek ervaring, bereikte outcomes en toepasbaarheid."],
+          ["Laat een mobiliteitsverslag maken", "Gebruik een vaste structuur voor inzichten en aanbevelingen."],
+          ["Volg de EU Survey op", "Zorg dat de deelnemer de verplichte bevraging invult."],
+          ["Plan disseminatie", "Teamoverleg, netwerk, LinkedIn, EPALE of rapportagebijdrage."]
+        ],
+        docs: ["Mobiliteitsverslag", "EU Survey opvolging", "Disseminatieplan"]
+      }
+    ]
+  },
+  course: {
+    label: "Cursus",
+    intro: "Bereid een cursusmobiliteit voor met nadruk op leerdoelen, kwaliteit van de aanbieder, erkenning en transfer.",
+    phases: []
+  },
+  teaching: {
+    label: "Teaching assignment",
+    intro: "Bereid een onderwijsopdracht voor waarin de deelnemer actief lesgeeft of vorming geeft bij een partnerorganisatie.",
+    phases: []
+  },
+  expert: {
+    label: "Invited expert",
+    intro: "Bereid de komst van een externe expert voor met duidelijke opdracht, doelgroep, programma en opbrengst voor de organisatie.",
+    phases: []
+  }
+};
+
+const erasmusGoals = [
+  {
+    id: "curriculum",
+    title: "Objectief 1: Curriculum innovatie",
+    detail: "Transversale skills, soft skills, inspelen op een veranderende arbeidsmarkt en aandacht voor elke lerende."
+  },
+  {
+    id: "duurzaamheid",
+    title: "Objectief 2: Duurzaamheid",
+    detail: "Infrastructuur verduurzamen, SDG's integreren en green skills opnemen in curriculum en werking."
+  },
+  {
+    id: "digitalisering",
+    title: "Objectief 3: Digitalisering",
+    detail: "Internationale good practices, duurzame verankering van innovatie en digitalisering in het algemeen."
+  }
+];
+
+const learningClusters = [
+  {
+    id: "inclusie",
+    title: "1. Brede cursistenbegeleiding en inclusieve didactiek",
+    question: "Hoe kunnen centra voor volwassenenonderwijs een geïntegreerde, inclusieve en haalbare begeleiding uitbouwen die volwassen lerenden ondersteunt in hun leertraject, welzijn, participatie en studiesucces?"
+  },
+  {
+    id: "arbeidsmarkt",
+    title: "2. Arbeidsmarktgericht en geïntegreerd curriculum",
+    question: "Hoe kunnen CVO's hun curriculum flexibeler, arbeidsmarktgerichter en geïntegreerder vormgeven, zodat volwassen lerenden sneller en duurzamer competenties verwerven die relevant zijn voor werk, vervolgopleiding en maatschappelijke participatie?"
+  },
+  {
+    id: "ai",
+    title: "3. AI, evaluatie en digitale transformatie",
+    question: "Hoe kunnen CVO's AI en digitale technologie doordacht, ethisch en kwaliteitsvol inzetten om leren, evalueren, begeleiding, administratie en organisatieontwikkeling te versterken?"
+  },
+  {
+    id: "data",
+    title: "4. Datagedreven beleid en kwaliteitszorg",
+    question: "Hoe kunnen CVO's data gebruiken om beter zicht te krijgen op instroom, doorstroom, uitstroom, leertrajecten, kwaliteit en impact, zonder de pedagogische realiteit te reduceren tot cijfers?"
+  },
+  {
+    id: "leiderschap",
+    title: "5. Leiderschap, projectmanagement en veranderkracht",
+    question: "Hoe kunnen leidinggevenden, projectleiders en pedagogische trekkers verandering duurzaam vormgeven in CVO's, met aandacht voor draagvlak, teamleren, communicatie, weerstand en implementatiekwaliteit?"
+  },
+  {
+    id: "green",
+    title: "6. Duurzaamheid en green skills",
+    question: "Hoe kunnen CVO's duurzaamheid en green skills structureel integreren in curriculum, infrastructuur, organisatiecultuur en internationale samenwerking?"
+  }
+];
+
+function derivePhases(type) {
+  if (type === "jobshadowing") return mobilityTemplates.jobshadowing.phases;
+  const base = mobilityTemplates.jobshadowing.phases;
+  const map = {
+    course: ["cursusaanbieder", "cursusprogramma", "leeractiviteit", "cursusdeelname"],
+    teaching: ["ontvangende lescontext", "onderwijsopdracht", "lesactiviteit", "teaching assignment"],
+    expert: ["expertprofiel", "expertprogramma", "expertactiviteit", "invited expert"]
+  }[type];
+  return base.map((phase) => ({
+    ...phase,
+    intro: phase.intro
+      .replaceAll("partners", map[0])
+      .replaceAll("partner", map[0])
+      .replaceAll("jobshadowing", map[3])
+      .replaceAll("observatie", map[2]),
+    tasks: phase.tasks.map(([title, detail]) => [
+      title.replaceAll("partner", map[0]).replaceAll("Jobshadowing", map[3]),
+      detail.replaceAll("partner", map[0]).replaceAll("jobshadowing", map[3]).replaceAll("observeren", type === "course" ? "leren en toepassen" : type === "teaching" ? "aanbieden en afstemmen" : "inbrengen en verankeren")
+    ]),
+    docs: phase.docs.map((doc) => doc.replaceAll("Observatie", "Voorbereidings").replaceAll("observatie", "voorbereidings"))
+  }));
+}
+
+const state = JSON.parse(localStorage.getItem("ka1-dashboard") || "{}");
+state.currentPhase ??= 0;
+state.checked ??= {};
+state.goals ??= {};
+state.clusters ??= {};
+state.domainChosen ??= false;
+
+const els = {
+  domainStart: document.getElementById("domainStart"),
+  appShell: document.getElementById("appShell"),
+  domainButtons: document.querySelectorAll("[data-domain]"),
+  changeDomainBtn: document.getElementById("changeDomainBtn"),
+  currentDomainLabel: document.getElementById("currentDomainLabel"),
+  projectType: document.getElementById("projectType"),
+  mobilityType: document.getElementById("mobilityType"),
+  coordinator: document.getElementById("coordinator"),
+  participant: document.getElementById("participant"),
+  partner: document.getElementById("partner"),
+  periodStart: document.getElementById("periodStart"),
+  periodEnd: document.getElementById("periodEnd"),
+  focus: document.getElementById("focus"),
+  hostOrgName: document.getElementById("hostOrgName"),
+  hostOid: document.getElementById("hostOid"),
+  hostAddress: document.getElementById("hostAddress"),
+  hostContactName: document.getElementById("hostContactName"),
+  hostContactRole: document.getElementById("hostContactRole"),
+  hostEmail: document.getElementById("hostEmail"),
+  hostPhone: document.getElementById("hostPhone"),
+  hostResponsibilities: document.getElementById("hostResponsibilities"),
+  activityMode: document.getElementById("activityMode"),
+  activityDates: document.getElementById("activityDates"),
+  learningOutcomes: document.getElementById("learningOutcomes"),
+  learningProgramme: document.getElementById("learningProgramme"),
+  monitoring: document.getElementById("monitoring"),
+  evaluation: document.getElementById("evaluation"),
+  expertQualifications: document.getElementById("expertQualifications"),
+  expertMethodology: document.getElementById("expertMethodology"),
+  expertFields: document.getElementById("expertFields"),
+  goalsList: document.getElementById("goalsList"),
+  clustersList: document.getElementById("clustersList"),
+  phaseNav: document.getElementById("phaseNav"),
+  contextLabel: document.getElementById("contextLabel"),
+  phaseTitle: document.getElementById("phaseTitle"),
+  phaseIntro: document.getElementById("phaseIntro"),
+  stampType: document.getElementById("stampType"),
+  tasksView: document.getElementById("tasksView"),
+  documentsView: document.getElementById("documentsView"),
+  draftView: document.getElementById("draftView"),
+  phase2MeetingPanel: document.getElementById("phase2MeetingPanel"),
+  onlineMeetingDate: document.getElementById("onlineMeetingDate"),
+  onlineMeetingAgreements: document.getElementById("onlineMeetingAgreements"),
+  progressBar: document.getElementById("progressBar"),
+  progressLabel: document.getElementById("progressLabel"),
+  metricTasks: document.getElementById("metricTasks"),
+  metricGoals: document.getElementById("metricGoals"),
+  metricClusters: document.getElementById("metricClusters"),
+  metricHost: document.getElementById("metricHost")
+};
+
+const savedFields = [
+  "projectType",
+  "mobilityType",
+  "coordinator",
+  "participant",
+  "partner",
+  "periodStart",
+  "periodEnd",
+  "focus",
+  "hostOrgName",
+  "hostOid",
+  "hostAddress",
+  "hostContactName",
+  "hostContactRole",
+  "hostEmail",
+  "hostPhone",
+  "hostResponsibilities",
+  "activityMode",
+  "activityDates",
+  "learningOutcomes",
+  "learningProgramme",
+  "monitoring",
+  "evaluation",
+  "expertQualifications",
+  "expertMethodology",
+  "onlineMeetingDate",
+  "onlineMeetingAgreements"
+];
+
+savedFields.forEach((key) => {
+  if (state[key]) els[key].value = state[key];
+  els[key].addEventListener("input", () => {
+    state[key] = els[key].value;
+    if (key === "mobilityType") state.currentPhase = 0;
+    save();
+    render();
+  });
+});
+
+els.domainButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    state.projectType = button.dataset.domain;
+    state.domainChosen = true;
+    state.currentPhase = 0;
+    els.projectType.value = button.dataset.domain;
+    save();
+    render();
+  });
+});
+
+els.changeDomainBtn.addEventListener("click", () => {
+  state.domainChosen = false;
+  save();
+  render();
+});
+
+document.querySelectorAll("[data-view]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-view], .view").forEach((el) => el.classList.remove("active"));
+    button.classList.add("active");
+    document.getElementById(`${button.dataset.view}View`).classList.add("active");
+  });
+});
+
+document.getElementById("printBtn").addEventListener("click", openPrintView);
+document.getElementById("excelBtn").addEventListener("click", exportExcel);
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (confirm("Alle lokale dashboardgegevens wissen?")) {
+    localStorage.removeItem("ka1-dashboard");
+    location.reload();
+  }
+});
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(buildDraft());
+  document.getElementById("copyBtn").textContent = "Gekopieerd";
+  setTimeout(() => (document.getElementById("copyBtn").textContent = "Kopieer werktekst"), 1300);
+});
+
+function save() {
+  localStorage.setItem("ka1-dashboard", JSON.stringify(state));
+}
+
+function openPrintView() {
+  const printWindow = window.open("", "_blank", "width=900,height=1100");
+  if (!printWindow) {
+    window.print();
+    return;
+  }
+
+  const title = `KA1 mobiliteitsvoorbereiding - ${els.projectType.value}`;
+  const baseHref = new URL(".", window.location.href).href;
+  printWindow.document.write(`
+    <!doctype html>
+    <html lang="nl">
+      <head>
+        <meta charset="utf-8" />
+        <base href="${escapeHtml(baseHref)}" />
+        <title>${escapeHtml(title)}</title>
+        <style>
+          :root {
+            --ink: #2b2430;
+            --muted: #6f6470;
+            --line: #ded6df;
+            --purple: #8e3c97;
+            --orange: #ef6a3d;
+            --olive: #9a982e;
+          }
+          body {
+            margin: 0;
+            color: var(--ink);
+            font-family: "Segoe UI", Arial, sans-serif;
+            line-height: 1.5;
+          }
+          main {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 34px;
+          }
+          header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 4px solid var(--orange);
+            padding-bottom: 18px;
+            margin-bottom: 24px;
+          }
+          img {
+            width: 240px;
+            height: auto;
+          }
+          h1 {
+            color: var(--purple);
+            font-size: 1.55rem;
+            margin: 0 0 4px;
+          }
+          p {
+            color: var(--muted);
+            margin: 0;
+          }
+          pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 18px;
+            margin: 0;
+          }
+          @media print {
+            main {
+              max-width: none;
+              padding: 0;
+            }
+            header {
+              break-after: avoid;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <main>
+          <header>
+            <img src="assets/logo-kov.png" alt="Katholiek Onderwijs Vlaanderen" />
+            <div>
+              <h1>KA1 mobiliteitsvoorbereiding</h1>
+              <p>${escapeHtml(els.projectType.value)} · ${escapeHtml(mobilityTemplates[els.mobilityType.value].label)}</p>
+            </div>
+          </header>
+          <pre>${escapeHtml(buildDraft())}</pre>
+        </main>
+        <script>
+          window.addEventListener("load", () => {
+            setTimeout(() => window.print(), 150);
+          });
+        <\/script>
+      </body>
+    </html>
+  `);
+  printWindow.document.close();
+}
+
+function exportExcel() {
+  const rows = buildAnalysisRows();
+  const tableRows = rows.map((row) => `
+    <tr>
+      ${row.map((cell) => `<td>${escapeHtml(String(cell ?? ""))}</td>`).join("")}
+    </tr>
+  `).join("");
+  const workbook = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:x="urn:schemas-microsoft-com:office:excel"
+      xmlns="http://www.w3.org/TR/REC-html40">
+      <head>
+        <meta charset="utf-8" />
+        <!--[if gte mso 9]><xml>
+          <x:ExcelWorkbook>
+            <x:ExcelWorksheets>
+              <x:ExcelWorksheet>
+                <x:Name>Mobiliteitsdata</x:Name>
+                <x:WorksheetOptions>
+                  <x:FreezePanes/>
+                  <x:FrozenNoSplit/>
+                  <x:SplitHorizontal>1</x:SplitHorizontal>
+                  <x:TopRowBottomPane>1</x:TopRowBottomPane>
+                  <x:ActivePane>2</x:ActivePane>
+                </x:WorksheetOptions>
+              </x:ExcelWorksheet>
+            </x:ExcelWorksheets>
+          </x:ExcelWorkbook>
+        </xml><![endif]-->
+        <style>
+          table { border-collapse: collapse; }
+          th { background: #8e3c97; color: #ffffff; font-weight: 700; }
+          th, td { border: 1px solid #ded6df; padding: 6px; vertical-align: top; }
+          td { mso-number-format: "\\@"; }
+        </style>
+      </head>
+      <body>
+        <table>
+          <thead>
+            <tr>
+              <th>Domein</th>
+              <th>Mobiliteitstype</th>
+              <th>Categorie</th>
+              <th>Fase</th>
+              <th>Veld</th>
+              <th>Waarde</th>
+              <th>Status</th>
+              <th>Analysecode</th>
+              <th>Exportdatum</th>
+            </tr>
+          </thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </body>
+    </html>
+  `;
+  const blob = new Blob([workbook], { type: "application/vnd.ms-excel;charset=utf-8" });
+  const link = document.createElement("a");
+  const dateStamp = new Date().toISOString().slice(0, 10);
+  link.href = URL.createObjectURL(blob);
+  link.download = `KA1-mobiliteitsdata-${els.projectType.value}-${dateStamp}.xls`;
+  document.body.appendChild(link);
+  link.click();
+  URL.revokeObjectURL(link.href);
+  link.remove();
+}
+
+function buildAnalysisRows() {
+  const phases = getPhases();
+  const exportDate = new Date().toISOString().slice(0, 10);
+  const base = [els.projectType.value, mobilityTemplates[els.mobilityType.value].label];
+  const rows = [];
+  const add = (category, phase, field, value, status = value ? "Ingevuld" : "Leeg", code = "") => {
+    rows.push([...base, category, phase, field, value || "", status, code, exportDate]);
+  };
+
+  add("Project", "", "Erasmus-coordinator", els.coordinator.value, undefined, "coordinator");
+  add("Project", "", "Deelnemer / profiel", els.participant.value, undefined, "participant");
+  add("Project", "", "Ontvangende partner", els.partner.value, undefined, "partner");
+  add("Project", "", "Gewenste periode start", els.periodStart.value ? formatDate(els.periodStart.value) : "", undefined, "period_start");
+  add("Project", "", "Gewenste periode einde", els.periodEnd.value ? formatDate(els.periodEnd.value) : "", undefined, "period_end");
+  add("Project", "", "Focuspunten", els.focus.value, undefined, "focus");
+
+  erasmusGoals.forEach((goal) => {
+    add("Erasmusplandoelstelling", "", goal.title, goal.detail, state.goals[goal.id] ? "Geselecteerd" : "Niet geselecteerd", goal.id);
+  });
+
+  learningClusters.forEach((cluster) => {
+    add("Cluster", "", cluster.title, cluster.question, state.clusters[cluster.id] ? "Geselecteerd" : "Niet geselecteerd", cluster.id);
+  });
+
+  [
+    ["Officiele organisatienaam", els.hostOrgName.value, "host_name"],
+    ["OID-nummer", els.hostOid.value, "host_oid"],
+    ["Adres", els.hostAddress.value, "host_address"],
+    ["Contactpersoon / mentor", els.hostContactName.value, "host_contact"],
+    ["Functie", els.hostContactRole.value, "host_role"],
+    ["E-mail", els.hostEmail.value, "host_email"],
+    ["Telefoon", els.hostPhone.value, "host_phone"],
+    ["Verantwoordelijkheden", els.hostResponsibilities.value, "host_responsibilities"],
+    ["Mode", els.activityMode.value, "activity_mode"],
+    ["Start- en einddatum activiteit", els.activityDates.value, "activity_dates"],
+    ["Learning outcomes", els.learningOutcomes.value, "learning_outcomes"],
+    ["Learning programme / taken", els.learningProgramme.value, "learning_programme"],
+    ["Monitoring en ondersteuning", els.monitoring.value, "monitoring"],
+    ["Evaluatie en erkenning", els.evaluation.value, "evaluation"]
+  ].forEach(([field, value, code]) => add("Hosting organisatie", "", field, value, undefined, code));
+
+  add("Fase 2 online meeting", "Fase 2", "Datum online meeting", els.onlineMeetingDate.value ? formatDate(els.onlineMeetingDate.value) : "", undefined, "online_meeting_date");
+  add("Fase 2 online meeting", "Fase 2", "Gemaakte afspraken", els.onlineMeetingAgreements.value, undefined, "online_meeting_agreements");
+
+  if (els.mobilityType.value === "expert") {
+    add("Invited expert", "", "Kwalificaties", els.expertQualifications.value, undefined, "expert_qualifications");
+    add("Invited expert", "", "Methodologie en doelstellingen", els.expertMethodology.value, undefined, "expert_methodology");
+  }
+
+  phases.forEach((phase, phaseIndex) => {
+    phase.tasks.forEach(([title, detail], taskIndex) => {
+      add("Taak", `Fase ${phaseIndex + 1}`, title, detail, state.checked[keyFor(phaseIndex, taskIndex)] ? "Afgevinkt" : "Open", `task_${phaseIndex + 1}_${taskIndex + 1}`);
+    });
+    phase.docs.forEach((doc, docIndex) => {
+      add("Document", `Fase ${phaseIndex + 1}`, doc, documentHint(doc), "Te voorzien", `doc_${phaseIndex + 1}_${docIndex + 1}`);
+    });
+  });
+
+  return rows;
+}
+
+function getPhases() {
+  return derivePhases(els.mobilityType.value);
+}
+
+function keyFor(index, taskIndex) {
+  return `${els.projectType.value}:${els.mobilityType.value}:${index}:${taskIndex}`;
+}
+
+function render() {
+  const phases = getPhases();
+  const phase = phases[state.currentPhase] || phases[0];
+  const mobility = mobilityTemplates[els.mobilityType.value];
+
+  els.domainStart.classList.toggle("hidden", state.domainChosen);
+  els.appShell.classList.toggle("hidden", !state.domainChosen);
+  els.currentDomainLabel.textContent = domainLabel(els.projectType.value);
+  els.contextLabel.textContent = `${els.projectType.value} · ${mobility.label}`;
+  els.stampType.textContent = els.projectType.value;
+  els.phaseTitle.textContent = phase.title;
+  els.phaseIntro.textContent = phase.intro || mobility.intro;
+  els.expertFields.classList.toggle("active", els.mobilityType.value === "expert");
+  els.phase2MeetingPanel.classList.toggle("active", state.currentPhase === 1);
+  renderChoices();
+
+  els.phaseNav.innerHTML = phases.map((item, index) => `
+    <button class="${index === state.currentPhase ? "active" : ""}" data-phase="${index}">
+      <strong>Fase ${index + 1}</strong>
+      <span>${item.title.replace(/^Fase \d+ - /, "")}</span>
+    </button>
+  `).join("");
+
+  els.phaseNav.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.currentPhase = Number(button.dataset.phase);
+      save();
+      render();
+    });
+  });
+
+  els.tasksView.innerHTML = `<div class="task-list">${phase.tasks.map(([title, detail], taskIndex) => `
+    <label class="task-item">
+      <input type="checkbox" data-task="${taskIndex}" ${state.checked[keyFor(state.currentPhase, taskIndex)] ? "checked" : ""} />
+      <span><strong>${title}</strong><p>${detail}</p></span>
+    </label>
+  `).join("")}</div>`;
+
+  els.tasksView.querySelectorAll("input[type='checkbox']").forEach((box) => {
+    box.addEventListener("change", () => {
+      state.checked[keyFor(state.currentPhase, Number(box.dataset.task))] = box.checked;
+      save();
+      updateProgress();
+    });
+  });
+
+  els.documentsView.innerHTML = `<div class="doc-list">${phase.docs.map((doc) => `
+    <div class="doc-item">
+      <span aria-hidden="true">□</span>
+      <div><strong>${doc}</strong><p>${documentHint(doc)}</p></div>
+    </div>
+  `).join("")}</div>`;
+
+  els.draftView.innerHTML = `<div class="draft-box">${escapeHtml(buildDraft())}</div>`;
+  updateProgress();
+}
+
+function domainLabel(value) {
+  return {
+    ADU: "ADU - Adult Education",
+    SCH: "SCH - School Education",
+    iVET: "iVET - Initial VET",
+    cVET: "cVET - Continuing VET"
+  }[value] || value;
+}
+
+function renderChoices() {
+  els.goalsList.innerHTML = erasmusGoals.map((goal) => `
+    <label class="choice-item">
+      <input type="checkbox" data-kind="goals" data-id="${goal.id}" ${state.goals[goal.id] ? "checked" : ""} />
+      <span><strong>${goal.title}</strong><small>${goal.detail}</small></span>
+    </label>
+  `).join("");
+
+  els.clustersList.innerHTML = learningClusters.map((cluster) => `
+    <label class="choice-item">
+      <input type="checkbox" data-kind="clusters" data-id="${cluster.id}" ${state.clusters[cluster.id] ? "checked" : ""} />
+      <span><strong>${cluster.title}</strong><small>${cluster.question}</small></span>
+    </label>
+  `).join("");
+
+  document.querySelectorAll("[data-kind][data-id]").forEach((box) => {
+    box.addEventListener("change", () => {
+      state[box.dataset.kind][box.dataset.id] = box.checked;
+      save();
+      els.draftView.innerHTML = `<div class="draft-box">${escapeHtml(buildDraft())}</div>`;
+      updateProgress();
+    });
+  });
+}
+
+function documentHint(doc) {
+  if (doc.includes("Learning Agreement")) return "Formeel document met programma, learning outcomes, erkenning en handtekeningen.";
+  if (doc.includes("Survey")) return "Verplichte deelnemersrapportage voor de projectadministratie.";
+  if (doc.includes("Disseminatie")) return "Plan hoe de opbrengst gedeeld en geborgd wordt.";
+  if (doc.includes("fiche")) return "Bewijs van motivatie, selectie en voorbereidende gegevens.";
+  return "Bewaar dit bij het mobiliteitsdossier als onderbouwing van de voorbereiding.";
+}
+
+function buildDraft() {
+  const phases = getPhases();
+  const phase = phases[state.currentPhase] || phases[0];
+  const done = phase.tasks.filter((_, i) => state.checked[keyFor(state.currentPhase, i)]).map(([title]) => `- ${title}`).join("\n") || "- Nog geen taken afgevinkt";
+  const selectedGoals = erasmusGoals.filter((goal) => state.goals[goal.id]).map((goal) => `- ${goal.title}: ${goal.detail}`).join("\n") || "- Nog geen doelstellingen aangeduid";
+  const selectedClusters = learningClusters.filter((cluster) => state.clusters[cluster.id]).map((cluster) => `- ${cluster.title}\n  Centrale leervraag: ${cluster.question}`).join("\n") || "- Nog geen clusters aangeduid";
+  const desiredPeriod = formatPeriod(els.periodStart.value, els.periodEnd.value);
+  const meetingText = els.onlineMeetingDate.value || els.onlineMeetingAgreements.value ? `
+Online meeting fase 2:
+- Datum: ${els.onlineMeetingDate.value ? formatDate(els.onlineMeetingDate.value) : "[aanvullen]"}
+- Gemaakte afspraken: ${els.onlineMeetingAgreements.value || "[aanvullen]"}
+` : "";
+  const expertText = els.mobilityType.value === "expert" ? `
+Kwalificaties invited expert:
+${els.expertQualifications.value || "[aanvullen]"}
+
+Methodologie en doelstellingen invited expert:
+${els.expertMethodology.value || "[aanvullen]"}
+` : "";
+  return `KA1 mobiliteitsvoorbereiding
+
+Projecttype: ${els.projectType.value}
+Mobiliteitstype: ${mobilityTemplates[els.mobilityType.value].label}
+Fase: ${phase.title}
+
+Ingevuld door Erasmus-coordinator:
+${els.coordinator.value || "[aanvullen]"}
+
+Erasmusplandoelstellingen:
+${selectedGoals}
+
+Clusters en centrale leervragen:
+${selectedClusters}
+
+Deelnemer / profiel:
+${els.participant.value || "[aanvullen]"}
+
+Hosting organisatie:
+- Organisatienaam: ${els.hostOrgName.value || els.partner.value || "[aanvullen]"}
+- OID-nummer: ${els.hostOid.value || "[aanvullen]"}
+- Adres: ${els.hostAddress.value || "[aanvullen]"}
+- Contactpersoon / mentor: ${els.hostContactName.value || "[aanvullen]"}
+- Functie: ${els.hostContactRole.value || "[aanvullen]"}
+- E-mail: ${els.hostEmail.value || "[aanvullen]"}
+- Telefoon: ${els.hostPhone.value || "[aanvullen]"}
+- Verantwoordelijkheden: ${els.hostResponsibilities.value || "[aanvullen]"}
+
+Gewenste periode:
+${desiredPeriod || "[aanvullen]"}
+
+Activiteit:
+- Mode: ${els.activityMode.value || "[aanvullen]"}
+- Start- en einddatum: ${els.activityDates.value || "[aanvullen]"}
+
+Focuspunten:
+${els.focus.value || "[aanvullen]"}
+
+Learning outcomes:
+${els.learningOutcomes.value || "[aanvullen]"}
+
+Learning programme / taken:
+${els.learningProgramme.value || "[aanvullen]"}
+
+Monitoring en ondersteuning:
+${els.monitoring.value || "[aanvullen]"}
+
+Evaluatie en erkenning:
+${els.evaluation.value || "[aanvullen]"}
+${meetingText}
+${expertText}
+
+Afgevinkte voorbereiding:
+${done}
+
+Benodigde documenten:
+${phase.docs.map((doc) => `- ${doc}`).join("\n")}
+`;
+}
+
+function updateProgress() {
+  const phases = getPhases();
+  const total = phases.reduce((sum, phase) => sum + phase.tasks.length, 0);
+  const completed = phases.reduce((sum, phase, phaseIndex) => {
+    return sum + phase.tasks.filter((_, taskIndex) => state.checked[keyFor(phaseIndex, taskIndex)]).length;
+  }, 0);
+  const pct = total ? Math.round((completed / total) * 100) : 0;
+  const selectedGoals = erasmusGoals.filter((goal) => state.goals[goal.id]).length;
+  const selectedClusters = learningClusters.filter((cluster) => state.clusters[cluster.id]).length;
+  const hostFields = [
+    "hostOrgName",
+    "hostOid",
+    "hostAddress",
+    "hostContactName",
+    "hostContactRole",
+    "hostEmail",
+    "hostPhone",
+    "hostResponsibilities",
+    "activityMode",
+    "activityDates",
+    "learningOutcomes",
+    "learningProgramme",
+    "monitoring",
+    "evaluation"
+  ];
+  const expertFields = els.mobilityType.value === "expert" ? ["expertQualifications", "expertMethodology"] : [];
+  const allHostFields = hostFields.concat(expertFields);
+  const completedHostFields = allHostFields.filter((key) => els[key].value.trim()).length;
+  const hostPct = Math.round((completedHostFields / allHostFields.length) * 100);
+  els.progressBar.style.width = `${pct}%`;
+  els.progressLabel.textContent = `${pct}%`;
+  els.metricTasks.textContent = `${pct}%`;
+  els.metricGoals.textContent = `${selectedGoals}/${erasmusGoals.length}`;
+  els.metricClusters.textContent = `${selectedClusters}/${learningClusters.length}`;
+  els.metricHost.textContent = `${hostPct}%`;
+}
+
+function formatPeriod(start, end) {
+  if (!start && !end) return "";
+  if (start && end) return `${formatDate(start)} tot ${formatDate(end)}`;
+  if (start) return `Vanaf ${formatDate(start)}`;
+  return `Tot ${formatDate(end)}`;
+}
+
+function formatDate(value) {
+  const [year, month, day] = value.split("-");
+  if (!year || !month || !day) return value;
+  return `${day}/${month}/${year}`;
+}
+
+function escapeHtml(value) {
+  return value.replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+render();
+
+</script>
+  </body>
+</html>
